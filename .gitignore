@@ -67,3 +67,14 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+.vs/
+*.sqlite
+*.ipch
+*.wsuo
+Debug/
+Release/
+x64/
+*.obj
+*.exe
+*.pdb
