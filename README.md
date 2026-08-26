@@ -1,8 +1,8 @@
-# E-Challan Management System
+# 📖E-Challan Management System
 
 A console-based traffic violation (challan) management system built in C++ for a Data Structures & Algorithms course. Instead of relying on the STL, every core structure — hash table, AVL tree, linked list, queue, stack, and graph — is implemented from scratch and wired together into one working system that mimics how a real traffic authority would track vehicles, issue fines, manage appeals, and analyze violation hotspots across city zones.
 
-## Why six data structures, and why each one
+## 🧮Why six data structures, and why each one
 
 Each structure was picked because it's the right tool for a specific real operation in the system — not bolted on for the sake of variety:
 
@@ -15,7 +15,7 @@ Each structure was picked because it's the right tool for a specific real operat
 | **Stack (LIFO)** | Appeal system | Appeals apply to the most recently issued challan first, which is exactly what a stack's `Top()`/`pop()` give you |
 | **Graph (adjacency list + BFS)** | City zone hotspot detection | Zones (F-6, G-9, I-8, I-10, Blue Area, Saddar) are connected as a real road network graph; BFS finds reachable zones from a starting point, and violation counts per zone surface the hotspot |
 
-## How a challan actually flows through the system
+## 🔑How a challan actually flows through the system
 
 This is the core design worth understanding — issuing a single challan touches five structures in one operation (`issueChallan` in `features/ChallanOps.h`):
 
@@ -28,7 +28,7 @@ This is the core design worth understanding — issuing a single challan touches
 
 Paying or appealing a challan reverses parts of this — `payChallan` removes it from the queue and updates its status in both the stack and the AVL tree; `appealChallan` pops it off the stack and removes it from both the tree and the queue. Keeping status in sync across three structures (queue, stack, AVL tree) for the same challan was one of the harder correctness problems in this project — see `updateStatus` in `Stack.cpp` and `AVLTree.cpp`, which exist specifically to fix a bug where a paid challan could still show as "Unpaid" in another structure.
 
-## Features
+## ⚙️Features
 
 - **Vehicle Management** — register, search, delete, list all vehicles, view a vehicle's full challan history
 - **Challan Operations** — issue a challan (with violation type and fine auto-calculated), pay a challan, appeal the most recent challan, view all unpaid challans
@@ -38,7 +38,7 @@ Paying or appealing a challan reverses parts of this — `payChallan` removes it
 - **Automatic blacklisting** — a vehicle is flagged `isBlacklisted` once its violation count crosses a threshold (`BLACKLIST_THRESHOLD = 5`)
 - **Built-in test data** — `populateTestData()` seeds 6 vehicles and a dozen challans so the system can be demoed without manual data entry every run
 
-## Fine calculation
+## 🧮Fine calculation
 
 Fines are assigned automatically based on violation type (`Challan::getFineAmount()`):
 
@@ -50,7 +50,7 @@ Fines are assigned automatically based on violation type (`Challan::getFineAmoun
 | Wrong Parking | 1000 |
 | Other | 500 |
 
-## Project structure
+## 📂Project structure
 
 ```
 e-challan-management-system/
@@ -73,14 +73,14 @@ e-challan-management-system/
     └── Reports.h
 ```
 
-## Design notes
+## 📝Design notes
 
 - **Hash Table** uses a polynomial-style rolling hash (`sum of char codes % table size`) with **linear probing** for collision resolution, and a three-state slot system (`EMPTY`, `FULL`, `DELETED`) — the `DELETED` state acts as a tombstone so probing sequences aren't broken by a deletion.
 - **AVL Tree** is a genuine self-balancing implementation with left/right rotations and height tracking — not just a plain BST — which keeps fine-range queries fast even as challans accumulate.
 - **Graph** uses an adjacency list (linked list per zone) rather than an adjacency matrix, which fits a sparse city-zone network better and keeps memory proportional to actual road connections rather than all possible pairs.
 - The **feature layer** (`features/*.h`) is intentionally kept separate from the structures themselves — each structure only knows how to manage its own data, while the feature functions coordinate multiple structures for a single real-world action (like issuing a challan). This separation is what makes the five-structure challan flow above possible without tangled dependencies.
 
-## How to run
+## 🚀How to run
 
 This is a Visual Studio C++ console project. Open the `.cpp`/`.h` files in Visual Studio (or compile directly), build, and run — `main()` boots into `populateTestData()` and drops you into the main menu.
 
@@ -89,6 +89,4 @@ g++ main.cpp objects/*.cpp structures/*.cpp -o echallan
 ./echallan
 ```
 
-## Author
 
-Built by Hamza — BS Information Technology, Bahria University Islamabad — as a Data Structures & Algorithms semester project.
