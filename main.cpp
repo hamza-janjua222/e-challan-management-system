@@ -355,7 +355,7 @@ int main()
 			cout << "||========================================||" << endl;
 			cout << "||        THANK YOU FOR USING CMS         ||" << endl;
 			cout << "||========================================||" << endl;
-			cout << "||           Project Members :            ||" << endl;
+			cout << "||           Project Lead    :            ||" << endl;
 			cout << "||                                        ||" << endl;
 			cout << "||  Hamza Mobin Janjua   - 01-135251-011  ||" << endl;
 			cout << "||                                        ||" << endl;
